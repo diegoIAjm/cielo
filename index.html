@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quieres ser mi San Valentín? 💘</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffd6e0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 1s ease;
+    }
+
+    .container {
+      background-color: #fff0f6;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(255, 126, 157, 0.3);
+      width: 90%;
+      max-width: 500px;
+      transition: all 0.5s ease;
+    }
+
+    h1 {
+      color: #ff4d79;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #ff80a4;
+      font-size: 1rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      margin: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff9ecf;
+      color: white;
+    }
+
+    #no {
+      background-color: #fff0f5;
+      color: #ff4d79;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d79;
+      animation: floatUp 3s ease-in infinite;
+      font-size: 20px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Vista de agradecimiento */
+    #thanks img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 6px 12px rgba(255, 130, 160, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor principal -->
+  <div class="container" id="main">
+    <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
+    <p>
+      No te prometo flores cada día, pero sí una sonrisa cada vez que te vea.  
+      Tal vez suene cursi, pero... hay algo en ti que hace que todo se sienta un poquito más bonito.  
+      Así que dime... ¿me darías el honor de ser mi San Valentín? 🌷
+    </p>
+
+    <div class="buttons">
+      <button id="yes">Sí 💕</button>
+      <button id="no">No 😳</button>
+    </div>
+  </div>
+
+  <!-- Contenedor de agradecimiento -->
+  <div class="container hidden" id="thanks">
+    <h1>¡Sabía que dirías que sí! 💘</h1>
+    <p>
+      Prometo que este San Valentín será especial, aunque sea con pequeños detalles.  
+      Gracias por aceptar y por dejarme robarte una sonrisa hoy.  
+      Eres más dulce que cualquier chocolate 🍫💞
+    </p>
+    <!-- Imagen romántica, cambia el nombre del archivo aquí -->
+    <img src="valentin1.jpg" alt="Imagen romántica">
+  </div>
+
+  <script>
+    let noCount = 0;
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const mainDiv = document.getElementById('main');
+    const thanksDiv = document.getElementById('thanks');
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      const newSize = 1 + noCount * 0.3;
+      yesBtn.style.transform = `scale(${newSize})`;
+
+      // Cambiar texto con cada intento
+      const textos = [
+        "¿Segura que no quieres pensarlo otra vez? 😅",
+        "Vamos, no seas mala 😢",
+        "Te prometo chocolates si dices que sí 🍫",
+        "Cada clic en 'No' me parte un poquito el corazón 💔",
+        "A este paso tendré que escribirte un poema 😳",
+        "Última oportunidad… piensa en lo lindo que sería 💞",
+        "Está bien... pero mi corazoncito llora 🥺"
+      ];
+      if (noCount <= textos.length) {
+        mainDiv.querySelector('p').innerText = textos[noCount - 1];
+      }
+
+      // Al 7mo intento, cambian de lugar
+      if (noCount === 7) {
+        const buttonsDiv = document.querySelector('.buttons');
+        buttonsDiv.innerHTML = '';
+        buttonsDiv.appendChild(noBtn);
+        buttonsDiv.appendChild(yesBtn);
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      for (let i = 0; i < 25; i++) createHeart();
+
+      setTimeout(() => {
+        mainDiv.classList.add('hidden');
+        thanksDiv.classList.remove('hidden');
+        document.body.style.backgroundColor = "#ffe0eb";
+        setInterval(createHeart, 200);
+      }, 1000);
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  </script>
+</body>
+</html>
